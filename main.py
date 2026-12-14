@@ -19,6 +19,9 @@ def main() -> int:
     if ENTRY.count(".") + ENTRY.count("!") + ENTRY.count("?") != 1:
         print("entry must be a single sentence", file=sys.stderr)
         return 1
+    if ENTRY != ENTRY.strip() or "\n" in ENTRY:
+        print("entry must be one trimmed line, no trailing newline", file=sys.stderr)
+        return 1
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     # Write the file only; never remove the output directory itself.
